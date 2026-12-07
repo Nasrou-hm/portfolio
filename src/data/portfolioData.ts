@@ -96,7 +96,7 @@ export const PROJECTS_DATA: ProjectData[] = [
   {
     id: 'landing-page',
     titleKey: 'High-Converting Landing Page',
-    externalUrl: 'https://store-wewe-3ljp-git-master-chnakhtensloven-arch.vercel.app/product/product-1793055108563',
+    externalUrl: 'https://landing-page-bag.vercel.app/',
     categoryKeys: ['HTML/CSS/JS', 'UI/UX', 'Fast Load'],
     descriptionKey: 'Ultra-fast product landing page with dynamic interactive elements and high opt-in rate.',
     image: '/leading-page.jpg',
