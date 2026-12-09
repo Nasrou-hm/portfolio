@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nasrou-hm-portfolio.vercel.app/sitemap.xml

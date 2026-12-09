@@ -16,12 +16,12 @@ export const Project3DCard: React.FC<Project3DCardProps> = ({
   onSelect,
   index
 }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
   const [glarePos, setGlarePos] = useState({ x: 50, y: 50, opacity: 0 });
   const [isHovered, setIsHovered] = useState(false);
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const card = cardRef.current;
     if (!card) return;
 
@@ -55,7 +55,7 @@ export const Project3DCard: React.FC<Project3DCardProps> = ({
   };
 
   return (
-    <div
+    <article
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerEnter={handlePointerEnter}
@@ -180,16 +180,29 @@ export const Project3DCard: React.FC<Project3DCardProps> = ({
         className="px-6 pb-6 pt-2 flex items-center justify-between border-t border-[#2E3137] preserve-3d"
         style={{ transform: 'translateZ(25px)' }}
       >
-        <span className="inline-flex items-center gap-2 text-xs font-bold text-[#F5CE0D] group-hover:text-[#F8DD1B] transition-colors">
-          <span>{t('View Case Study', lang)}</span>
-          <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform rtl:group-hover:-translate-x-1" />
-        </span>
+        <div className="flex flex-col items-start gap-2">
+          <span className="inline-flex items-center gap-2 text-xs font-bold text-[#F5CE0D] group-hover:text-[#F8DD1B] transition-colors">
+            <span>{t('View Case Study', lang)}</span>
+            <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform rtl:group-hover:-translate-x-1" />
+          </span>
+          {project.externalUrl && (
+            <a
+              href={project.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(event) => event.stopPropagation()}
+              className="text-[11px] font-semibold text-gray-300 underline underline-offset-2 hover:text-[#F8DD1B]"
+            >
+              {t('View Project', lang)}
+            </a>
+          )}
+        </div>
 
         <span className="text-[11px] font-medium text-[#86898B] flex items-center gap-1">
           <Layers className="w-3 h-3 text-[#F8DD1B]" />
           <span>3D View</span>
         </span>
       </div>
-    </div>
+    </article>
   );
 };

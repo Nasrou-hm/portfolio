@@ -50,7 +50,7 @@ export const Services: React.FC<ServicesProps> = ({ lang, onSelectService }) => 
           const isPopular = service.isPopular;
 
           return (
-            <div
+            <article
               key={service.id}
               className={`group relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 ${
                 isPopular
@@ -116,7 +116,7 @@ export const Services: React.FC<ServicesProps> = ({ lang, onSelectService }) => 
                   <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
                 </a>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>

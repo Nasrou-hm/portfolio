@@ -42,24 +42,21 @@ export const Contact: React.FC<ContactProps> = ({ lang, prefilledSubject = '' })
     setHasSubmitError(false);
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
-          Accept: 'application/json',
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           email,
-          _replyto: email,
-          _subject: subject.trim() || 'New portfolio contact message',
           subject: subject.trim(),
           message
         })
       });
-      const result: { success?: boolean | string } = await response.json();
+      const result: { success?: boolean; message?: string } = await response.json();
 
-      if (!response.ok || !['true', true].includes(result.success ?? false)) {
-        throw new Error('The contact form provider rejected the submission.');
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'The contact form provider rejected the submission.');
       }
 
       setIsSuccess(true);

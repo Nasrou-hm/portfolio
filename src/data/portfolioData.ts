@@ -161,13 +161,13 @@ export const SERVICES_DATA: ServiceData[] = [
 
 export const SKILLS_DATA: SkillData[] = [
   {
-    nameKey: 'HTML5 / CSS3 / JavaScript',
+    nameKey: 'HTML5 / CSS3 / JavaScript / TypeScript /  React / Next.js / python',
     percentage: 92,
     category: 'tech',
     color: '#F8DD1B'
   },
   {
-    nameKey: 'E-Commerce (Shopify / WooCommerce)',
+    nameKey: 'DATABASE (postgresSQL / SQL / mySQL)',
     percentage: 88,
     category: 'tech',
     color: '#F5CE0D'

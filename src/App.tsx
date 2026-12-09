@@ -11,14 +11,16 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  const [lang, setLang] = useState<Language>(() => {
+  const [lang, setLang] = useState<Language>('en');
+
+  useEffect(() => {
     try {
       const saved = localStorage.getItem('portfolio-language');
-      return saved === 'ar' ? 'ar' : 'en';
+      if (saved === 'ar') setLang('ar');
     } catch {
-      return 'en';
+      // Storage unavailable; keep the server-rendered English default.
     }
-  });
+  }, []);
 
   const [prefilledSubject, setPrefilledSubject] = useState('');
 
